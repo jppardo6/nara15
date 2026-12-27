@@ -221,7 +221,7 @@ function est(c) {
 function mensaje(i) {
   const pl = (i.personas || [1, 2]).length > 1;
   const hola = i.nombre ? `¡Hola ${i.nombre}! 💙` : "¡Hola! 💙";
-  return `${hola}\nSoy Nara y ${pl ? "quiero invitarlos" : "quiero invitarte"} a festejar mis 15. Es el sábado 23 de enero a las 22 hs en Finca El Nogal, y me encantaría que ${pl ? "estén" : "estés"} conmigo esa noche.\n\n👉 ${pl ? "Esta es su invitación, donde pueden confirmar si vienen" : "Esta es tu invitación, donde podés confirmar si venís"}:\n${BASE}${i.clave}`;
+  return `${hola}\nSoy Nara y ${pl ? "quiero invitarlos" : "quiero invitarte"} a festejar mis 15. Es el sábado 23 de enero a las 21:30 hs en Finca El Nogal, y me encantaría que ${pl ? "estén" : "estés"} conmigo esa noche.\n\n👉 ${pl ? "Esta es su invitación, donde pueden confirmar si vienen" : "Esta es tu invitación, donde podés confirmar si venís"}:\n${BASE}${i.clave}`;
 }
 const waUrl = i => (i.wa ? "https://wa.me/" + i.wa : "https://wa.me/") + "?text=" + encodeURIComponent(mensaje(i));
 $("prueba").href = "https://wa.me/?text=" + encodeURIComponent(mensaje({nombre: "", clave: "prueba"}));
