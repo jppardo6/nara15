@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel Nara 15</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1020">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: herramienta tranquila y clara, de la misma noche que la invitación.
+   IDEA: la lista de la puerta del salón, donde se va tildando quién llegó.
+   PICTURE: la lista misma: botones grandes que cambian de color.
+   COLOUR and TYPE: azul noche, marfil; gris/amarillo/verde/rojo para estados; Playfair Display + Montserrat.
+   LAYOUT: resumen arriba, filtros, una columna de botones. */
+:root{color-scheme:dark;--bg:#0a1020;--bg2:#121b33;--bg3:#1a2544;--ink:#f6f1e9;--soft:#aeb7cc;--line:rgba(246,241,233,.16);--cel:#9bc8f7;--gris:#56607a;--ama:#f2c14e;--ver:#4cc38a;--roj:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--cel);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+header img{width:58px;height:58px}
+header h1{margin:0;font:400 28px/1.1 "Playfair Display",serif}
+header p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.res div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.res b{display:block;font:400 30px/1 "Playfair Display",serif;font-variant-numeric:tabular-nums}
+.res span{font-size:12px;color:var(--soft)}
+.res .v b{color:var(--ver)}.res .a b{color:var(--ama)}.res .r b{color:var(--roj)}
+.barra{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--bg3);margin:4px 0 6px}
+.barra i{display:block;height:100%}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-bottom:18px}
+.ley span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.aviso{background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.45);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.aviso b{color:var(--ama)}
+@media(max-width:420px){.res b{font-size:24px}.res span{font-size:11px}}
+
+
+.filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.filtros button{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:14px}
+.filtros button[aria-pressed=true]{background:var(--cel);color:#0a1020;border-color:var(--cel);font-weight:600}
+.prueba{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin-bottom:16px;border:1px dashed var(--cel);border-radius:16px;color:var(--ink);text-decoration:none;background:rgba(155,200,247,.06)}
+.prueba b{display:block}.prueba small{color:var(--soft);font-size:13px}
+#buscar{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);margin-bottom:14px}
+
+
+.lista{display:grid;gap:10px}
+.inv{display:flex;align-items:stretch;border-radius:16px;background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--c);overflow:hidden;transition:border-color .3s}
+.inv[data-e=sin]{--c:var(--gris)}.inv[data-e=enviada]{--c:var(--ama)}.inv[data-e=va]{--c:var(--ver);background:rgba(76,195,138,.09)}.inv[data-e=no]{--c:var(--roj);background:rgba(255,107,107,.07)}
+.env{flex:1;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;text-decoration:none;color:var(--ink);cursor:pointer;min-height:64px}
+.env .tx{flex:1}
+.env .nm{font-weight:600;font-size:16px;line-height:1.25}
+.env .dt{font-size:13px;color:var(--soft);margin-top:2px}
+.env .dt .w{color:var(--ama)}
+.pill{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);white-space:nowrap}
+.inv[data-e=sin] .pill{color:var(--soft)}
+.wa{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#08311a}
+.wa svg{width:20px;height:20px}
+.mas{flex:none;width:48px;border:0;border-left:1px solid var(--line);background:none;cursor:pointer;font-size:22px;color:var(--soft)}
+.vacio{text-align:center;color:var(--soft);padding:30px 0}
+.pie{margin-top:22px;font-size:13px;color:var(--soft);text-align:center}
+
+
+#hoja{position:fixed;inset:0;z-index:20;background:rgba(5,9,20,.7);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.25s}
+#hoja.on{opacity:1;visibility:visible}
+#hoja .c{width:min(100%,520px);background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+#hoja h2{margin:0 0 2px;font:400 24px/1.2 "Playfair Display",serif}
+#hoja .sub{margin:0 0 14px;color:var(--soft);font-size:14px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ops button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg3);cursor:pointer;font-weight:500}
+.ops button[data-e=va]{border-color:var(--ver)}.ops button[data-e=no]{border-color:var(--roj)}.ops button[data-e=enviada]{border-color:var(--ama)}
+.cant{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0}
+.cant button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);font-size:22px;cursor:pointer}
+.cant b{font:400 34px/1 "Playfair Display",serif;min-width:2.4em;text-align:center}
+.full{grid-column:1/-1}
+#hCant[hidden]{display:none}
+.nota{font-size:13px;color:var(--soft);text-align:center;min-height:1.3em;margin:10px 0 0}
+
+body{padding-top:env(safe-area-inset-top)}
+[hidden]{display:none!important}
+#login{min-height:90svh;display:grid;place-content:center;text-align:center;gap:14px;padding:20px}
+#login img{width:140px;margin:0 auto}
+#login h1{font:400 34px/1.1 "Playfair Display",serif;margin:0}
+#login p{color:var(--soft);margin:0;max-width:22em}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:14px;border:0;background:#fff;color:#1f1f1f;font:600 16px Montserrat,sans-serif;cursor:pointer;margin:8px auto 0}
+.gbtn svg{width:20px;height:20px}
+.err{color:var(--roj);font-size:14px;min-height:1.3em}
+.top2{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.top2 img{width:58px;height:58px}
+.top2 h1{margin:0;font:400 28px/1.1 "Playfair Display",serif}
+.top2 p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.top2 .salir{margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--soft);cursor:pointer;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{min-height:44px;border:0;border-radius:10px;background:none;cursor:pointer;font-weight:600;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--cel);color:#0a1020}
+.vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ver);margin-right:6px;box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 8px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.msj{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.msj .de{font-weight:600}
+.msj .cu{font-size:12px;color:var(--soft);margin-left:6px;font-weight:400}
+.msj p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cargar{background:var(--bg2);border:1px dashed var(--cel);border-radius:18px;padding:22px;text-align:center}
+.cargar h2{font:400 24px "Playfair Display",serif;margin:0 0 6px}
+.cargar p{color:var(--soft);margin:0 0 16px}
+.cargar label{display:inline-flex;min-height:48px;align-items:center;padding:12px 22px;border-radius:14px;background:var(--cel);color:#0a1020;font-weight:600;cursor:pointer}
+.cargar input{position:absolute;opacity:0;width:1px;height:1px}
+.dt .ok{color:var(--ver)}.dt .nn{color:var(--roj)}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <img src="logo.png" alt="">
+  <h1>Panel de invitaciones</h1>
+  <p>Entrá con tu cuenta de Google para ver y mandar las invitaciones.</p>
+  <button class="gbtn" id="entrar"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.6c-.5 2.9-2.2 5.4-4.7 7l7.3 5.7c4.3-4 6.8-9.9 6.8-17.2z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 019.5 24c0-1.6.3-3.2.9-4.7l-7.8-6A24 24 0 000 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.3 0-11.7-4.2-13.6-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Entrar con Google</button>
+  <p class="err" id="lErr" aria-live="polite"></p>
+</section>
+
+<div class="wrap" id="app" hidden>
+  <div class="top2">
+    <img src="logo.png" alt="">
+    <div><h1>Invitaciones</h1><p><span class="vivo"></span>Nara · Mis 15 · sábado 23 de enero</p></div>
+    <button class="salir" id="salir">Salir</button>
+  </div>
+
+  <p class="vacio" id="estado">Cargando…</p>
+  <div class="cargar" id="cargar" hidden>
+    <h2>Cargá la lista de invitados</h2>
+    <p>Elegí el archivo <b>invitados-privado.json</b> que te pasó Claude. Se guarda en tu base y solo lo ven ustedes. Se hace una sola vez.</p>
+    <label>Elegir archivo<input type="file" id="archivo" accept=".json,application/json"></label>
+    <p class="nota" id="cNota" aria-live="polite"></p>
+  </div>
+
+  <div id="main" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tInv" aria-selected="true">Invitaciones</button>
+      <button role="tab" id="tMsj" aria-selected="false">Mensajes</button>
+    </div>
+
+    <div id="vInv">
+      <div class="res" id="res"></div>
+      <div class="barra" id="barra"></div>
+      <div class="ley">
+        <span style="--c:var(--gris)">Sin enviar</span><span style="--c:var(--ama)">Enviada</span><span style="--c:var(--ver)">Confirmó</span><span style="--c:var(--roj)">No va</span>
+      </div>
+      <a class="prueba" id="prueba" target="_blank" rel="noopener"><span><b>Invitación de prueba</b><small>Sin mesa ni grupo de foto · elegís a quién mandarla</small></span><span class="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span></a>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar"></div>
+      <input id="buscar" type="search" placeholder="Buscar invitado o mesa" aria-label="Buscar">
+      <div class="lista" id="lista" aria-live="polite"></div>
+      <p class="pie" id="pie"></p>
+    </div>
+
+    <div id="vMsj" hidden>
+      <div id="msjs"></div>
+    </div>
+  </div>
+</div>
+
+<div id="hoja" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="c">
+    <h2 id="hT"></h2>
+    <p class="sub" id="hSub"></p>
+    <div class="ops">
+      <button data-e="va" class="full" id="hVa">Confirmó</button>
+      <div class="cant full" id="hCant"><button type="button" id="hMenos" aria-label="Uno menos">−</button><b id="hN"></b><button type="button" id="hMas" aria-label="Uno más">+</button></div>
+      <button data-e="no">No va</button>
+      <button data-e="enviada">Enviada</button>
+      <button data-e="sin">Sin enviar</button>
+      <button id="hCopiar">Copiar link</button>
+      <button class="full" id="hCerrar">Cerrar</button>
+    </div>
+    <p class="nota" id="hNota" aria-live="polite"></p>
+  </div>
+</div>
+
+<script type="module">
+const CFG = {apiKey: "AIzaSyD4n-wJkYSVBBQAOhOHPJGRxPunGCNhUH4", authDomain: "nara15.firebaseapp.com", projectId: "nara15",
+  storageBucket: "nara15.firebasestorage.app", messagingSenderId: "227715306087", appId: "1:227715306087:web:45cf5c1e92b3bc2f6fbac2"};
+const DB_ID = "(default)";
+const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+const BASE = "https://jppardo6.github.io/nara15/#";
+const [{initializeApp}, A, F] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")]);
+const app = initializeApp(CFG);
+const auth = A.getAuth(app);
+const db = DB_ID === "(default)" ? F.getFirestore(app) : F.getFirestore(app, DB_ID);
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "");
+let INV = [], RESP = {}, EST = {}, MSJ = [], filtro = "todas", subs = [];
+const FILTROS = [["todas","Todas"],["sin","Sin enviar"],["enviada","Enviadas"],["va","Confirmaron"],["no","No van"]];
+const PILL = {sin: "Sin enviar", enviada: "Enviada", va: "Confirmó", no: "No va"};
+const ms = t => t && t.toMillis ? t.toMillis() : (typeof t === "number" ? t : 0);
+const txtPersonas = n => n === 1 ? "1 persona" : n + " personas";
+const mesasDe = i => [...new Set(i.personas.map(p => p.mesa))].map(m => m == null ? "Mesa sin asignar" : "Mesa " + m).join(" y ");
+const hace = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "recién" : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+
+// Estado de cada invitación: la respuesta del invitado o tu marca a mano, la más nueva
+function est(c) {
+  const r = RESP[c], e = EST[c];
+  const tr = r ? ms(r.t) : 0, te = e ? ms(e.t) : 0;
+  if (r && tr >= te) return {e: r.asiste ? "va" : "no", van: r.cantidad, auto: true, t: tr};
+  if (e) return {e: e.e, van: e.van, t: te};
+  return {e: "sin"};
+}
+function mensaje(i) {
+  const pl = (i.personas || [1, 2]).length > 1;
+  const hola = i.nombre ? `¡Hola ${i.nombre}! 💙` : "¡Hola! 💙";
+  return `${hola}\nSoy Nara y ${pl ? "quiero invitarlos" : "quiero invitarte"} a festejar mis 15. Es el sábado 23 de enero a las 22 hs en Finca El Nogal, y me encantaría que ${pl ? "estén" : "estés"} conmigo esa noche.\n\n👉 ${pl ? "Esta es su invitación, donde pueden confirmar si vienen" : "Esta es tu invitación, donde podés confirmar si venís"}:\n${BASE}${i.clave}`;
+}
+const waUrl = i => (i.wa ? "https://wa.me/" + i.wa : "https://wa.me/") + "?text=" + encodeURIComponent(mensaje(i));
+$("prueba").href = "https://wa.me/?text=" + encodeURIComponent(mensaje({nombre: "", clave: "prueba"}));
+
+function marcar(c, v) { F.setDoc(F.doc(db, "estados", c), {...v, t: Date.now()}).catch(e => alertar("No se pudo guardar: " + e.code)); }
+function alertar(t) { $("pie").textContent = t; }
+
+// ---- Pintado ----
+function resumen() {
+  let env = 0, va = 0, no = 0, pVa = 0, per = 0;
+  INV.forEach(i => { const s = est(i.clave); per += i.personas.length;
+    if (s.e !== "sin") env++; if (s.e === "va") { va++; pVa += s.van ?? i.personas.length; } if (s.e === "no") no++; });
+  const falta = env - va - no, n = INV.length;
+  $("res").innerHTML = "";
+  [["", env + "/" + n, "enviadas"], ["v", pVa, "personas van"], ["a", falta, "sin responder"], ["r", no, "no van"]].forEach(([c, b, s]) => {
+    const d = document.createElement("div"); d.className = c;
+    d.append(Object.assign(document.createElement("b"), {textContent: b}), Object.assign(document.createElement("span"), {textContent: s}));
+    $("res").append(d);
+  });
+  $("barra").innerHTML = [[va, "--ver"], [no, "--roj"], [falta, "--ama"], [n - env, "--gris"]].map(([v, c]) => `<i style="width:${n ? v / n * 100 : 0}%;background:var(${c})"></i>`).join("");
+  $("pie").textContent = `${n} invitaciones · ${per} personas invitadas`;
+  $("filtros").querySelectorAll("button").forEach(b => {
+    const k = b.dataset.f, c = k === "todas" ? n : INV.filter(i => est(i.clave).e === k).length;
+    b.textContent = FILTROS.find(f => f[0] === k)[1] + " (" + c + ")";
+  });
+  $("tMsj").textContent = "Mensajes" + (MSJ.length ? " (" + MSJ.length + ")" : "");
+}
+const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function pintar() {
+  resumen();
+  const q = norm($("buscar").value.trim());
+  const l = $("lista"); l.innerHTML = "";
+  const vis = INV.filter(i => (filtro === "todas" || est(i.clave).e === filtro) &&
+    (!q || norm(i.nombre + " " + i.personas.map(p => p.nombre).join(" ") + " " + mesasDe(i)).includes(q)));
+  if (!vis.length) { l.innerHTML = '<p class="vacio">No hay invitaciones acá.</p>'; return; }
+  vis.forEach(i => {
+    const s = est(i.clave);
+    const row = document.createElement("div"); row.className = "inv"; row.dataset.e = s.e;
+    const a = document.createElement("a"); a.className = "env"; a.href = waUrl(i); a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "Enviar invitación a " + i.nombre + " por WhatsApp");
+    const tx = document.createElement("div"); tx.className = "tx";
+    tx.append(Object.assign(document.createElement("div"), {className: "nm", textContent: i.nombre}));
+    const dt = document.createElement("div"); dt.className = "dt";
+    if (s.e === "va") { dt.append(Object.assign(document.createElement("span"), {className: "ok", textContent: "Van " + (s.van ?? i.personas.length) + " de " + i.personas.length})); dt.append(" · " + mesasDe(i)); }
+    else if (s.e === "no") { dt.append(Object.assign(document.createElement("span"), {className: "nn", textContent: "No va"})); dt.append(" · " + mesasDe(i)); }
+    else dt.textContent = txtPersonas(i.personas.length) + " · " + mesasDe(i);
+    if (s.auto) dt.append(" · respondió " + hace(s.t));
+    if (!i.wa) dt.append(Object.assign(document.createElement("span"), {className: "w", textContent: " · revisar teléfono"}));
+    tx.append(dt);
+    const pill = Object.assign(document.createElement("span"), {className: "pill", textContent: PILL[s.e]});
+    const wa = document.createElement("span"); wa.className = "wa";
+    wa.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 01-4.5-4c-.3-.5-1.1-1.5-1.1-2.9s.7-2 1-2.3a1 1 0 01.8-.4h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6a8.4 8.4 0 001.6 2 7.6 7.6 0 002.3 1.4c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.4 2.4 0 01-.2 1.3z"/></svg>';
+    a.append(tx, pill, wa);
+    a.addEventListener("click", () => { if (est(i.clave).e === "sin") marcar(i.clave, {e: "enviada"}); });
+    const mas = Object.assign(document.createElement("button"), {className: "mas", textContent: "⋯", type: "button"});
+    mas.setAttribute("aria-label", "Cambiar estado de " + i.nombre);
+    mas.onclick = () => abrirHoja(i);
+    row.append(a, mas); l.append(row);
+  });
+}
+function pintarMsj() {
+  const box = $("msjs"); box.innerHTML = "";
+  if (!MSJ.length) { box.innerHTML = '<p class="vacio">Todavía no hay mensajes.</p>'; return; }
+  const nom = c => (INV.find(i => i.clave === c) || {}).nombre;
+  MSJ.forEach(m => {
+    const d = document.createElement("div"); d.className = "msj";
+    const de = Object.assign(document.createElement("span"), {className: "de", textContent: esc(m.nombre)});
+    const inv = nom(m.clave);
+    const cu = Object.assign(document.createElement("span"), {className: "cu", textContent: (inv && inv !== m.nombre ? inv + " · " : "") + (ms(m.t) ? hace(ms(m.t)) : "")});
+    d.append(de, cu, Object.assign(document.createElement("p"), {textContent: esc(m.mensaje)}));
+    box.append(d);
+  });
+  resumen();
+}
+
+// ---- Hoja de estado ----
+let actual = null, cant = 1;
+function abrirHoja(i) {
+  actual = i; const s = est(i.clave); cant = s.van ?? i.personas.length;
+  $("hT").textContent = i.nombre;
+  $("hSub").textContent = i.personas.map(p => p.nombre + (p.grupos && p.grupos.length ? " (foto: grupo " + p.grupos.join(" y ") + ")" : "")).join(", ") + " · " + mesasDe(i) + (i.tel ? " · Tel. " + i.tel : "");
+  $("hCant").hidden = i.personas.length < 2; $("hN").textContent = cant; $("hNota").textContent = "";
+  $("hoja").classList.add("on");
+}
+const cerrar = () => $("hoja").classList.remove("on");
+$("hCerrar").onclick = cerrar;
+$("hoja").addEventListener("click", e => { if (e.target === $("hoja")) cerrar(); });
+$("hMenos").onclick = () => { cant = Math.max(1, cant - 1); $("hN").textContent = cant; };
+$("hMas").onclick = () => { cant = Math.min(actual.personas.length, cant + 1); $("hN").textContent = cant; };
+$("hoja").querySelectorAll(".ops [data-e]").forEach(b => b.addEventListener("click", () => {
+  const e = b.dataset.e; marcar(actual.clave, e === "va" ? {e, van: cant} : {e}); cerrar();
+}));
+$("hCopiar").onclick = () => navigator.clipboard.writeText(BASE + actual.clave)
+  .then(() => { $("hNota").textContent = "Link copiado."; }).catch(() => { $("hNota").textContent = BASE + actual.clave; });
+
+// ---- Filtros, búsqueda, pestañas ----
+FILTROS.forEach(([k]) => {
+  const b = Object.assign(document.createElement("button"), {type: "button"}); b.dataset.f = k;
+  b.setAttribute("aria-pressed", k === filtro);
+  b.onclick = () => { filtro = k; $("filtros").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === k)); pintar(); };
+  $("filtros").append(b);
+});
+$("buscar").addEventListener("input", pintar);
+function pestana(m) { $("tInv").setAttribute("aria-selected", !m); $("tMsj").setAttribute("aria-selected", m); $("vInv").hidden = m; $("vMsj").hidden = !m; }
+$("tInv").onclick = () => pestana(false); $("tMsj").onclick = () => pestana(true);
+
+// ---- Carga de la lista (una sola vez) ----
+$("archivo").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const lista = JSON.parse(await f.text());
+    if (!Array.isArray(lista) || !lista.every(x => x.clave && x.nombre && Array.isArray(x.personas))) throw new Error("formato");
+    $("cNota").textContent = "Guardando…";
+    const b = F.writeBatch(db);
+    lista.forEach(x => b.set(F.doc(db, "invitados", x.clave), x));
+    await b.commit();
+    $("cNota").textContent = "¡Listo! " + lista.length + " invitaciones cargadas.";
+  } catch (err) {
+    const t = err.message === "formato" ? "Ese archivo no es la lista de invitados." : "No se pudo guardar (" + (err.code || "") + "): " + err.message;
+    $("cNota").textContent = t; $("estado").hidden = false; $("estado").textContent = t; $("estado").style.color = "var(--roj)";
+  }
+});
+
+// ---- Sesión ----
+$("entrar").onclick = async () => {
+  $("lErr").textContent = "";
+  const p = new A.GoogleAuthProvider();
+  try { await A.signInWithPopup(auth, p); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") A.signInWithRedirect(auth, p);
+    else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") $("lErr").textContent = "No se pudo entrar (" + e.code + ").";
+  }
+};
+$("salir").onclick = () => A.signOut(auth);
+
+A.onAuthStateChanged(auth, u => {
+  subs.forEach(f => f()); subs = [];
+  if (!u) { $("login").hidden = false; $("app").hidden = true; return; }
+  $("login").hidden = true; $("app").hidden = false;
+  const timer = setTimeout(() => { if (!$("estado").hidden) $("estado").textContent = "Está tardando en cargar. Revisá tu conexión y recargá la página."; }, 10000);
+  const sinPermiso = e => { clearTimeout(timer); $("estado").hidden = false; $("estado").textContent = "No se pudo leer la base de datos (" + e.code + "): " + e.message; if (e.code === "permission-denied") { $("app").hidden = true; $("login").hidden = false; $("lErr").textContent = "La cuenta " + u.email + " no tiene acceso a este panel (o las reglas no se publicaron)."; A.signOut(auth); } };
+  subs.push(F.onSnapshot(F.collection(db, "invitados"), s => {
+    INV = s.docs.map(d => d.data()).sort((a, b) => a.n - b.n);
+    clearTimeout(timer); $("estado").hidden = true;
+    $("cargar").hidden = INV.length > 0; $("main").hidden = INV.length === 0;
+    pintar(); pintarMsj();
+  }, sinPermiso));
+  subs.push(F.onSnapshot(F.collection(db, "respuestas"), s => {
+    RESP = {};
+    s.docs.map(d => d.data()).sort((a, b) => ms(a.t) - ms(b.t)).forEach(r => { RESP[r.clave] = r; });
+    pintar();
+  }, sinPermiso));
+  subs.push(F.onSnapshot(F.collection(db, "estados"), s => { EST = {}; s.docs.forEach(d => { EST[d.id] = d.data(); }); pintar(); }, sinPermiso));
+  subs.push(F.onSnapshot(F.query(F.collection(db, "mensajes"), F.orderBy("t", "desc")), s => { MSJ = s.docs.map(d => d.data()); pintarMsj(); }, sinPermiso));
+});
+</script>
+</body>
+</html>

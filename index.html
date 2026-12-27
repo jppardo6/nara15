@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nara - Mis 15</title>
+<meta property="og:title" content="Nara · Mis 15">
+<meta property="og:description" content="Estás invitado a mis 15. Sábado 23 de enero, 22 hs, Finca El Nogal.">
+<meta property="og:image" content="https://jppardo6.github.io/nara15/miniatura.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna, elegante, de noche; mucho aire.
+   IDEA: una tarjeta de fiesta que se abre como un sobre.
+   PICTURE: la foto de Nara a pantalla completa, velada en azul noche.
+   COLOUR and TYPE: azul noche, marfil, celeste #9BC8F7; Playfair Display + Montserrat.
+   LAYOUT: una columna centrada, cada parte una pantalla tranquila. */
+:root{color-scheme:dark;--bg:#0a1020;--bg2:#111a30;--ink:#f6f1e9;--soft:#c9cfdc;--cel:#9bc8f7;--line:rgba(246,241,233,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.cap{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+.band{padding:clamp(56px,10vw,96px) max(6vw,20px);text-align:center}
+.band h2{font:400 clamp(32px,8vw,46px)/1.1 "Playfair Display",Georgia,serif;margin:.3em 0 .5em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.07);color:var(--ink);text-decoration:none;font:500 13px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cel);outline-offset:3px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#sobre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1a2a4d 0%,#0a1020 70%);transition:opacity 1s ease,visibility 1s}
+#sobre.fuera{opacity:0;visibility:hidden}
+#sobre .in{text-align:center;padding:24px}
+#sobre .fr{max-width:15em;margin:0 auto 34px;font:italic 400 clamp(28px,8vw,40px)/1.3 "Playfair Display",Georgia,serif;text-wrap:balance;animation:lat 4s ease-in-out infinite}
+@keyframes lat{50%{opacity:.82}}
+#sobre .chis{display:block;width:120px;height:1px;margin:0 auto 26px;background:linear-gradient(90deg,transparent,var(--cel),transparent)}
+</style>
+<div id="sobre" role="dialog" aria-label="Abrir invitación">
+  <div class="in">
+    <p class="fr">Una noche, mil emociones y una historia que recién comienza.</p>
+    <span class="chis"></span>
+    <p class="cap" id="sobreQuien" hidden></p>
+    <button class="btn" id="abrir">Abrir invitación</button>
+  </div>
+</div>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px max(6vw,20px);transition:background .4s}
+.top.solid{background:rgba(10,16,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .marca{display:block;line-height:0}.top .marca img{width:56px;height:56px}
+.top .acc{display:flex;gap:6px}
+.ico{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
+.ico svg{width:30px;height:30px}
+#musica[hidden]{display:none}
+#menu{position:fixed;inset:0;z-index:30;background:rgba(10,16,32,.97);display:grid;place-content:center;gap:8px;text-align:center;opacity:0;visibility:hidden;transition:.4s}
+#menu.on{opacity:1;visibility:visible}
+#menu a{font:400 30px/1.2 "Playfair Display",serif;color:var(--ink);text-decoration:none;padding:10px}
+#menu .ico{position:absolute;top:18px;right:max(6vw,20px)}
+</style>
+<header class="top" id="top">
+  <a class="marca" href="#inicio" aria-label="Inicio"><img src="logo.png" alt="Nara, mis 15"></a>
+  <div class="acc">
+    <button class="ico" id="musica" hidden aria-label="Pausar música">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path id="tachado" d="M3 3l18 18" opacity="0"/></svg>
+    </button>
+    <button class="ico" id="abreMenu" aria-label="Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+<nav id="menu" aria-label="Secciones">
+  <button class="ico" id="cierraMenu" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <a href="#inicio">Inicio</a><a href="#cuenta">Cuenta regresiva</a><a href="#fiesta">La fiesta</a><a href="#inicio" data-conf>Confirmar</a><a href="#regalos">Regalos</a><a href="#buzon">Buzón</a><a href="#trivia">Trivia</a><a href="#fotos">Fotos</a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:96px max(6vw,20px) 56px;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 50% 38%,#1c2d52 0%,var(--bg) 75%)}
+.hero .trama{position:absolute;inset:-20%;background:url(logo-blanco.png) 0 0/170px auto,url(logo-blanco.png) 85px 85px/170px auto;opacity:.06;transform:rotate(-8deg)}
+.hero .frase{font-size:clamp(18px,4.7vw,24px)}
+.hero>*:not(.trama){position:relative;z-index:1}
+.hero .logo1{width:min(72vw,330px);height:auto;filter:drop-shadow(0 0 34px rgba(155,200,247,.35))}
+.hero .inv{display:flex;align-items:center;gap:18px;justify-content:center;margin:20px 0 22px}
+.hero .inv::before,.hero .inv::after{content:"";width:44px;height:1px;background:var(--soft)}
+.hero .frase{margin-bottom:30px}
+.tuMesa{width:min(100%,400px);margin:0 0 26px;padding:22px 18px;border:1px solid rgba(155,200,247,.5);border-radius:22px;background:rgba(155,200,247,.1);box-shadow:0 0 40px rgba(155,200,247,.18)}
+.tuMesa .cap{color:var(--cel);margin:0}
+.mesas{display:grid;gap:14px;margin-top:6px}
+.mesas .n{font:400 clamp(56px,17vw,84px)/1 "Playfair Display",serif;color:var(--ink)}
+.mesas.varias .n{font-size:clamp(40px,11vw,54px)}
+.mesas .p{color:var(--soft);font-size:15px;margin-top:4px}
+.mesas.fotos .n{font-size:clamp(30px,8vw,40px)}
+.cap.gf{margin:22px 0 4px;color:var(--cel)}
+.quien{margin:0 0 14px;font:italic 400 clamp(30px,8.5vw,42px)/1.15 "Playfair Display",serif;color:var(--cel);text-wrap:balance}
+.hero .frase span{display:block}
+.hola{font-size:17px;color:var(--soft);margin:-.4em 0 1.4em}
+.hola b{color:var(--ink);font-weight:500}
+.rsvp{gap:12px;width:min(100%,400px);padding:18px 20px;border-radius:20px}
+</style>
+<section class="hero" id="inicio">
+  <div class="trama" aria-hidden="true"></div>
+  <p class="quien" id="quien" hidden></p>
+  <img class="logo1" src="logo.png" alt="Nara, mis 15">
+  <p class="cap inv" id="inv">Estás invitado</p>
+  <div class="tuMesa" id="tuMesa" hidden></div>
+  <p class="frase"><span>No es solamente una fecha en el calendario,</span> <span>es una de esas noches que merecen existir.</span> <span>Y me gustaría que, entre tantas historias,</span> <span>también esté la tuya.</span></p>
+  <p class="hola" id="hola" hidden></p>
+  <button class="btn rsvp" id="btnConf" type="button"><span id="btnConfTxt">Confirmá tu asistencia</span> <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 7h24M18 1l6 6-6 6"/></svg></button>
+</section>
+
+<style>
+.frase{max-width:30em;margin:0 auto;font:italic 400 clamp(20px,5vw,26px)/1.5 "Playfair Display",serif;color:var(--ink)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:20px auto 0}
+.cd div{padding:18px 4px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.cd b{display:block;font:400 clamp(34px,10vw,48px)/1 "Playfair Display",serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.listo{font:italic 400 26px "Playfair Display",serif;color:var(--cel)}
+</style>
+<section class="band" id="cuenta">
+  <p class="cap rv">Falta muy poco</p>
+  <div class="cd rv" id="cd" aria-live="polite">
+    <div><b id="d">--</b><span>días</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div>
+  </div>
+</section>
+
+<style>
+.fiesta{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%)}
+.logo{width:min(56vw,230px);height:auto;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 24px rgba(155,200,247,.25))}
+.dato{max-width:420px;margin:0 auto;padding:26px 0;border-top:1px solid var(--line)}
+.dato:last-of-type{border-bottom:1px solid var(--line)}
+.dato .v{font:400 clamp(26px,7vw,34px)/1.2 "Playfair Display",serif;margin:8px 0 0;white-space:nowrap}
+.dato .v small{display:block;text-wrap:balance;font:400 16px Montserrat,sans-serif;color:var(--soft);white-space:normal;margin-top:6px}
+.fiesta .btn{margin-top:30px}
+</style>
+<section class="band fiesta" id="fiesta">
+  <h2 class="rv">La fiesta</h2>
+  <div class="dato rv"><p class="cap">Cuándo</p><p class="v">Sábado 23 de enero<small>2027 · 22 hs</small></p></div>
+  <div class="dato rv"><p class="cap">Dónde</p><p class="v">Finca El Nogal</p></div>
+  <div class="dato rv"><p class="cap">Vestimenta</p><p class="v">Elegante sport<small>Evitar color celeste</small></p></div>
+  <a class="btn rv" href="https://maps.app.goo.gl/ECW5rK3gy3dWeYP19" target="_blank" rel="noopener">
+    Cómo llegar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+  </a>
+</section>
+
+<style>
+footer{padding:40px 20px 56px;text-align:center;color:var(--soft);font-size:13px}
+footer .f{font:400 52px/1 "Great Vibes",cursive;color:var(--cel);display:block;margin-bottom:8px}
+</style>
+<style>
+.caja{max-width:440px;margin:0 auto;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);text-align:left}
+.caja label{display:block;font-size:13px;color:var(--soft);margin:0 0 6px}
+.caja input,.caja textarea{width:100%;font:16px Montserrat,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.caja textarea{min-height:120px;resize:vertical}
+.caja input:focus,.caja textarea:focus{outline:2px solid var(--cel);outline-offset:1px}
+.caja .btn{width:100%}
+.nota{font-size:14px;color:var(--soft);margin:12px 0 0;text-align:center;min-height:1.4em}
+.sub{max-width:28em;margin:0 auto 28px;color:var(--soft)}
+</style>
+<style>
+.regalo{max-width:440px;margin:0 auto;padding:26px 20px;border:1px solid rgba(155,200,247,.35);border-radius:22px;background:rgba(155,200,247,.06)}
+.regalo svg{width:46px;height:46px;color:var(--cel);margin-bottom:6px}
+.regalo .lbl{font-size:13px;color:var(--soft);margin:0}
+.alias{font:500 clamp(26px,7.5vw,34px)/1.2 "Playfair Display",serif;margin:4px 0 18px;letter-spacing:.02em;overflow-wrap:anywhere}
+</style>
+<section class="band" id="regalos">
+  <p class="cap rv">Regalos</p>
+  <h2 class="rv">Tu presencia es mi mejor regalo</h2>
+  <p class="sub rv">Lo más lindo va a ser compartir esta noche con vos. Pero si además tenés ganas de hacerme un regalo, te dejo mi alias como opción.</p>
+  <div class="regalo rv">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="19" width="34" height="23" rx="2"/><rect x="4" y="12" width="40" height="8" rx="2"/><path d="M24 12v30M24 12c-3-6-12-7-12-2s8 2 12 2zm0 0c3-6 12-7 12-2s-8 2-12 2z"/></svg>
+    <p class="lbl">Alias</p>
+    <p class="alias" id="alias">Nara.250924</p>
+    <button class="btn" id="copiarAlias" style="width:100%">Copiar alias</button>
+    <p class="nota" id="aNota" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band fiesta" id="buzon">
+  <p class="cap rv">Buzón</p>
+  <h2 class="rv">Dejale un mensaje a Nara</h2>
+  <p class="sub rv">Un deseo, un recuerdo o unas palabras lindas. Lo va a leer solo ella.</p>
+  <form class="caja rv" id="fBuzon">
+    <label for="bNom">Tu nombre</label><input id="bNom" autocomplete="name" required>
+    <label for="bMsj">Tu mensaje</label><textarea id="bMsj" required maxlength="800"></textarea>
+    <button class="btn" type="submit">Enviar mensaje</button>
+    <p class="nota" id="bNota" aria-live="polite"></p>
+  </form>
+</section>
+
+<style>
+.tv{max-width:440px;margin:0 auto}
+.tv .num{font-size:13px;color:var(--soft);margin:0 0 10px}
+.tv .q{font:400 clamp(22px,6vw,28px)/1.3 "Playfair Display",serif;margin:0 0 20px;text-wrap:balance}
+.ops{display:grid;gap:10px}
+.op{min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);font:16px Montserrat,sans-serif;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.op:hover{border-color:var(--cel)}
+.op.ok{background:rgba(155,200,247,.22);border-color:var(--cel)}
+.op.no{background:rgba(255,120,140,.14);border-color:rgba(255,140,160,.6)}
+.op:disabled{cursor:default}
+.tv .sig{margin-top:18px;width:100%}
+.tv .fin b{display:block;font:400 64px/1 "Playfair Display",serif;color:var(--cel);margin:6px 0}
+.ej{font-size:13px;color:var(--soft);margin-top:18px}
+</style>
+<section class="band" id="trivia">
+  <p class="cap rv">Trivia</p>
+  <h2 class="rv">¿Cuánto conocés a Nara?</h2>
+  <div class="tv rv" id="tv" aria-live="polite"></div>
+</section>
+
+<style>
+.hash{display:inline-block;font:400 clamp(30px,9vw,46px)/1.1 "Playfair Display",serif;color:var(--cel);margin:6px 0 24px;overflow-wrap:anywhere}
+</style>
+<section class="band fiesta" id="fotos">
+  <p class="cap rv">Fotos</p>
+  <h2 class="rv">Compartí tus fotos de la fiesta</h2>
+  <p class="sub rv">Subilas a Instagram con este hashtag y así las juntamos todas.</p>
+  <p class="hash rv" id="hash">#Narafestxv</p><br>
+  <button class="btn rv" id="copiarHash">Copiar hashtag</button>
+  <p class="nota" id="hNota" aria-live="polite"></p>
+</section>
+
+<style>
+#conf{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(5,9,20,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.35s}
+#conf.on{opacity:1;visibility:visible}
+#conf .caja{width:min(100%,440px);max-height:92svh;overflow:auto;position:relative;text-align:center}
+#conf h3{font:400 30px/1.15 "Playfair Display",serif;margin:6px 0 18px}
+#conf .x{position:absolute;top:6px;right:6px}
+.sn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.sn button{min-height:56px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:var(--ink);font:500 16px Montserrat,sans-serif;cursor:pointer}
+.sn button[aria-pressed=true]{background:rgba(155,200,247,.22);border-color:var(--cel)}
+#conf .caja label,#conf .caja input{text-align:left}
+.cant{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 16px}
+.cant button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:24px;cursor:pointer}
+.cant b{font:400 40px/1 "Playfair Display",serif;min-width:1.6em}
+.cant+small{display:block;margin:-8px 0 16px;color:var(--soft);font-size:13px}
+.res{padding:10px 4px 4px}
+.res p{margin:10px 0 0;color:var(--soft)}
+.res .chico{font-size:13px}
+.res .t{font:400 30px/1.2 "Playfair Display",serif;color:var(--ink);margin-top:14px}
+.res svg{width:120px;height:120px}
+.cara{animation:bal 2.4s ease-in-out infinite;transform-origin:60px 110px}
+@keyframes bal{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.lagr{animation:cae 1.8s ease-in infinite}
+@keyframes cae{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+.lati{animation:lt 1.1s ease-in-out infinite;transform-origin:center}
+@keyframes lt{0%,100%{transform:scale(1)}30%{transform:scale(1.15)}}
+.conf-p{position:fixed;top:-20px;z-index:45;pointer-events:none;animation:llueve linear forwards}
+@keyframes llueve{to{transform:translateY(110svh) rotate(540deg)}}
+</style>
+<div id="conf" role="dialog" aria-modal="true" aria-labelledby="confT">
+  <div class="caja">
+    <button class="ico x" id="confX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <form id="fConf">
+      <p class="cap">Asistencia</p>
+      <h3 id="confT">¿Nos acompañás?</h3>
+      <div id="cNomBox"><label for="cNom">Nombre y apellido</label><input id="cNom" autocomplete="name"></div>
+      <div class="sn" role="group" aria-label="¿Venís?">
+        <button type="button" id="cSi" aria-pressed="false">Sí, voy</button>
+        <button type="button" id="cNo" aria-pressed="false">No puedo</button>
+      </div>
+      <div id="cVan" hidden>
+        <label>¿Cuántos van?</label>
+        <div class="cant"><button type="button" id="cMenos" aria-label="Uno menos">−</button><b id="cN">1</b><button type="button" id="cMas" aria-label="Uno más">+</button></div>
+        <small id="cMax"></small>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Confirmar</button>
+      <p class="nota" id="cNota" aria-live="polite"></p>
+    </form>
+    <div class="res" id="cRes" hidden aria-live="polite"></div>
+  </div>
+</div>
+
+<footer><span class="f">Nara</span>Te espero 💙</footer>
+
+<script>
+{
+  // Invitados: el link termina en #clave. Cada persona con su mesa (null si todavía no tiene).
+  const INVITADOS = {"prueba": ["Invitado de prueba", [["Invitado", null, []], ["Acompañante", null, []]]],
+    "familia-pardo": ["Familia Pardo", [["Pablo", 1, [1, 2]], ["Eugenia", 1, [2]], ["Salvador", 1, [2]], ["Ángel", 1, [2]]]],
+    "alejandra-pardo": ["Alejandra Pardo", [["Alejandra", 1, [2]]]],
+    "soledad-pardo": ["Soledad Pardo", [["Soledad", 1, [2]]]],
+    "matias": ["Matías", [["Matías", 2, [5]]]],
+    "nora-y-exequiel": ["Nora y Exequiel", [["Nora", 8, [7]], ["Exequiel", 8, [7]]]],
+    "abuela-betty": ["Abuela Betty", [["Betty", 2, [4]]]],
+    "rita-vella-y-pablo-ruiz": ["Rita Vella y Pablo Ruiz", [["Rita", 2, [5]], ["Pablo", 2, [5]]]],
+    "hugo-vella-y-soledad": ["Hugo Vella y Soledad", [["Hugo", 2, [6]], ["Soledad", 2, [6]]]],
+    "romina-cisnero": ["Romina Cisnero", [["Romina", 3, [5]], ["Nacho", 3, [5]]]],
+    "pablo-vella": ["Pablo Vella", [["Pablo", 3, [5]], ["su pareja", 3, [5]], ["Máximo", 3, [5]]]],
+    "camila": ["Camila", [["Camila", 3, [5]], ["su pareja", 3, [5]], ["Amparo", 3, [5]]]],
+    "yesica-ochoa": ["Yesica Ochoa", [["Yesica", 4, [1]]]],
+    "veronica-ochoa-y-mario": ["Verónica Ochoa y Mario", [["Verónica", 4, [11]], ["Mario", 4, [11]]]],
+    "benjamin": ["Benjamín", [["Benjamín", 4, [11]]]],
+    "ximena-ledesma-y-gustavo": ["Ximena Ledesma y Gustavo", [["Ximena", 5, [8]], ["Gustavo", 5, [8]]]],
+    "sabrina-e-ian": ["Sabrina e Ian", [["Sabrina", 5, [8]], ["Ian", 5, [8]]]],
+    "familia-ledesma": ["Familia Ledesma", [["Máximo", 5, [9]], ["Fátima", 5, [9]], ["Nehemías", 5, [9]]]],
+    "sandra-ochoa-y-quique": ["Sandra Ochoa y Quique", [["Sandra", 5, [8]], ["Quique", 5, [8]]]],
+    "abuela-esperanza": ["Abuela Esperanza", [["Esperanza", 4, [3]]]],
+    "judith-y-miguel": ["Judith y Miguel", [["Judith", 6, [10]], ["Miguel", 6, [10]]]],
+    "nicolas-luna-y-familia": ["Nicolás Luna y familia", [["Nicolás", 6, [10]], ["Flor", 6, [10]], ["Martina", 6, [10]]]],
+    "alvaro-luna-y-familia": ["Álvaro Luna y familia", [["Álvaro", 6, [10]], ["Dalma", 6, [10]], ["Emma", 6, [10]]]],
+    "santiago-luna-y-andrea": ["Santiago Luna y Andrea", [["Santiago", 7, [10]], ["Andrea", 7, [10]]]],
+    "familia-diaz": ["Familia Díaz", [["Sara", 7, [12]], ["Ulises", 7, [12]], ["Emanuel", 7, [12]], ["Daniel", 7, [12]]]],
+    "luisina-y-familia": ["Luisina y familia", [["Luisina", 8, [16]], ["Lautaro", 8, [16]], ["Gael", 8, [16]], ["Alejo", 8, [16]]]],
+    "alessa-vella": ["Alessa Vella", [["Alessa", "principal", [7]]]],
+    "tiago-vella": ["Tiago Vella", [["Tiago", 3, [7]]]],
+    "alejandro-cisnero": ["Alejandro Cisnero", [["Alejandro", 2, [5]]]],
+    "nahiara-luna": ["Nahiara Luna", [["Nahiara", "principal", [14]]]],
+    "luciana-ledesma": ["Luciana Ledesma", [["Luciana", 10, [14]]]],
+    "trinidad-carrizo": ["Trinidad Carrizo", [["Trinidad", 10, [14]]]],
+    "marina": ["Marina", [["Marina", 10, [14]]]],
+    "juli-ibanez": ["Juli Ibáñez", [["Juli", 10, [14]]]],
+    "pilar-juarez": ["Pilar Juárez", [["Pilar", 10, [13]]]],
+    "constanza-diaz": ["Constanza Díaz", [["Constanza", 10, [14]]]],
+    "mia": ["Mía", [["Mía", 10, [14]]]],
+    "ximena-ochoa": ["Ximena Ochoa", [["Ximena", 10, [13]]]],
+    "lautaro-ochoa": ["Lautaro Ochoa", [["Lautaro", 4, [13]]]],
+    "walter-y-nahir": ["Walter y Nahir", [["Walter", 7, [17]], ["Nahir", 7, [17]]]],
+    "leandro-caceres": ["Leandro Cáceres", [["Leandro", 9, [15]]]],
+    "ian-altamiranda": ["Ian Altamiranda", [["Ian", 9, [15]]]],
+    "lautaro-avila": ["Lautaro Ávila", [["Lautaro", 9, [15]]]],
+    "lisandro-diaz": ["Lisandro Díaz", [["Lisandro", 9, [15]]]],
+    "facundo-yamanga": ["Facundo Yamanga", [["Facundo", 9, [15]]]],
+    "joaquin-coronel": ["Joaquín Coronel", [["Joaquín", 9, [15]]]],
+    "ivan-loto": ["Iván Loto", [["Iván", 9, [15]]]],
+    "bautista-roldan": ["Bautista Roldán", [["Bautista", 9, [15]]]],
+    "valentino-busto": ["Valentino Busto", [["Valentino", "principal", [18]]]],
+    "emiliano-gomez": ["Emiliano Gómez", [["Emiliano", "principal", [18]]]],
+    "sandra-paz": ["Sandra Paz", [["Sandra", 4, [17]]]],
+    "carla-roldan": ["Carla Roldán", [["Carla", 8, [16]]]],
+    "ruth-y-lucas": ["Ruth y Lucas", [["Ruth", 8, []], ["Lucas", 8, []]]],
+    "angelica-camus": ["Angélica Camus", [["Angélica", 4, [3]]]],
+    "raphaella-robles": ["Raphaella Robles", [["Raphaella", 10, [14]]]]};
+  // WhatsApp donde llegan los mensajes del buzón (código de país sin +). Vacío = todavía no habilitado.
+  const WHATSAPP = "";
+  const TRIVIA = [
+    ["¿Cuál es su comida favorita?", ["Pizza", "Pollo frito", "Milanesa con papas", "Sushi"], 1],
+    ["¿Cuál es su color favorito?", ["Rosa", "Lila", "Celeste", "Negro"], 2],
+    ["¿Cuál es su película favorita?", ["Crepúsculo", "Barbie", "Los juegos del hambre", "Harry Potter"], 3]
+  ];
+  // Formulario de Google: cada respuesta cae en la planilla
+  const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfm_tWUuDgM3SoDIxkgK8812aja-Jf6q-sKdl5ZhFa9kU5aLQ/formResponse";
+  const F = {nombre: "entry.503622129", codigo: "entry.150500814", asiste: "entry.1547765861", cantidad: "entry.355006233", mensaje: "entry.156220179"};
+  // Firebase: las respuestas y los mensajes se guardan en la base del panel
+  const CFG = {apiKey: "AIzaSyD4n-wJkYSVBBQAOhOHPJGRxPunGCNhUH4", authDomain: "nara15.firebaseapp.com", projectId: "nara15",
+    storageBucket: "nara15.firebasestorage.app", messagingSenderId: "227715306087", appId: "1:227715306087:web:45cf5c1e92b3bc2f6fbac2"};
+  const DB_ID = "(default)";
+  const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+  let fsP = null;
+  function base() {
+    if (!fsP) fsP = Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-firestore.js")]).then(([A, F]) => {
+      const app = A.initializeApp(CFG);
+      return {F, db: DB_ID === "(default)" ? F.getFirestore(app) : F.getFirestore(app, DB_ID)};
+    });
+    return fsP;
+  }
+  base().catch(() => {});
+  async function guardarEn(col, datos) {
+    try { const {F, db} = await base(); await F.addDoc(F.collection(db, col), {...datos, t: F.serverTimestamp()}); return true; }
+    catch (e) { console.warn("No se pudo guardar", e); return false; }
+  }
+  // Respaldo en el formulario de Google (planilla), sin abrir ninguna pestaña
+  function aFormulario(datos) {
+    const q = new URLSearchParams();
+    Object.entries(datos).forEach(([k, v]) => { if (v !== "" && v != null) q.set(F[k], v); });
+    fetch(FORM, {method: "POST", mode: "no-cors", body: q}).catch(() => {});
+  }
+  const FIESTA = new Date("2027-01-23T22:00:00-03:00");
+
+  const $ = id => document.getElementById(id);
+  const sobre = $("sobre"), btnMus = $("musica"), tach = $("tachado");
+
+  // Invitado del link
+  const clave = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const inv = INVITADOS[clave];
+  const LUGARES = inv ? inv[1].length : 10;
+  const GUARDA = "nara15-conf-" + (clave || "general");
+  if (inv) {
+    const nom = inv[0], n = inv[1].length;
+    $("quien").textContent = nom; $("quien").hidden = false;
+    $("inv").textContent = n > 1 ? "Están invitados" : "Estás invitado";
+    $("sobreQuien").textContent = nom; $("sobreQuien").hidden = false;
+    $("hola").textContent = n === 1 ? "Reservamos 1 lugar para vos" : `Reservamos ${n} lugares para ustedes`;
+    $("hola").hidden = false;
+    $("cNom").value = nom; $("cNomBox").hidden = true;
+    $("confT").textContent = nom + (n > 1 ? ", ¿nos acompañan?" : ", ¿nos acompañás?");
+    $("cSi").textContent = n > 1 ? "Sí, vamos" : "Sí, voy"; $("cNo").textContent = n > 1 ? "No podemos" : "No puedo";
+  }
+
+  // Música: el archivo ya empieza en el segundo 38 de la canción; suena al abrir la invitación
+  const audio = new Audio("musica.mp3");
+  audio.loop = true; audio.preload = "auto";
+  let hayMusica = false;
+  audio.addEventListener("canplay", () => { hayMusica = true; }, {once: true});
+  audio.addEventListener("error", () => { hayMusica = false; btnMus.hidden = true; });
+
+  function fundido() {
+    audio.volume = 0;
+    const t = setInterval(() => { audio.volume = Math.min(1, audio.volume + 0.05); if (audio.volume >= 1) clearInterval(t); }, 120);
+  }
+  function play() {
+    audio.play().then(() => { btnMus.hidden = false; marcar(true); fundido(); }).catch(() => { if (hayMusica) { btnMus.hidden = false; marcar(false); } });
+  }
+  function marcar(sonando) {
+    tach.setAttribute("opacity", sonando ? "0" : "1");
+    btnMus.setAttribute("aria-label", sonando ? "Pausar música" : "Reproducir música");
+  }
+  btnMus.addEventListener("click", () => { if (audio.paused) play(); else { audio.pause(); marcar(false); } });
+
+  $("abrir").addEventListener("click", () => {
+    sobre.classList.add("fuera");
+    document.body.style.overflow = "";
+    play();
+  });
+  document.body.style.overflow = "hidden";
+
+  // Menú
+  const menu = $("menu");
+  $("abreMenu").addEventListener("click", () => menu.classList.add("on"));
+  $("cierraMenu").addEventListener("click", () => menu.classList.remove("on"));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("on")));
+
+  // Barra superior sólida al bajar
+  const top = $("top");
+  addEventListener("scroll", () => top.classList.toggle("solid", scrollY > innerHeight * .6), {passive: true});
+
+  // Cuenta regresiva
+  const dos = n => String(n).padStart(2, "0");
+  function tic() {
+    const r = FIESTA - Date.now();
+    if (r <= 0) { $("cd").innerHTML = '<p class="listo" style="grid-column:1/-1">¡Llegó el gran día!</p>'; clearInterval(reloj); return; }
+    $("d").textContent = Math.floor(r / 864e5);
+    $("h").textContent = dos(Math.floor(r / 36e5) % 24);
+    $("m").textContent = dos(Math.floor(r / 6e4) % 60);
+    $("s").textContent = dos(Math.floor(r / 1e3) % 60);
+  }
+  const reloj = setInterval(tic, 1000); tic();
+
+  // Mesas
+  const juntar = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " y " + a[a.length - 1];
+  function agrupar(idx) {
+    const g = new Map();
+    inv[1].forEach(p => { [].concat(p[idx] ?? []).forEach(k => { if (k == null || k === "") return; if (!g.has(k)) g.set(k, []); g.get(k).push(p[0]); }); });
+    return g;
+  }
+  function bloque(g, titulo, foto) {
+    const box = document.createElement("div"); box.className = "mesas" + (g.size > 1 ? " varias" : "") + (foto ? " fotos" : "");
+    const todos = inv[1].length;
+    g.forEach((ps, k) => {
+      const d = document.createElement("div");
+      d.append(Object.assign(document.createElement("div"), {className: "n", textContent: titulo + k}));
+      if (todos > 1 && (g.size > 1 || ps.length < todos)) d.append(Object.assign(document.createElement("div"), {className: "p", textContent: juntar(ps)}));
+      else if (todos > 1 && !foto) d.append(Object.assign(document.createElement("div"), {className: "p", textContent: juntar(ps)}));
+      box.append(d);
+    });
+    return box;
+  }
+  function mesas() {
+    if (!inv) return null;
+    const gm = agrupar(1), gf = agrupar(2);
+    if (!gm.size && !gf.size) return null;
+    const w = document.createElement("div");
+    if (gm.size) w.append(bloque(gm, "Mesa ", false));
+    if (gf.size) {
+      w.append(Object.assign(document.createElement("p"), {className: "cap gf", textContent: gf.size > 1 ? "Grupos de foto con Nara" : "Grupo de foto con Nara"}));
+      w.append(bloque(gf, "Grupo ", true));
+    }
+    return w;
+  }
+  function mostrarMesa() {
+    const m = mesas(), t = $("tuMesa");
+    if (!m) return;
+    t.innerHTML = '<p class="cap">' + (inv[1].length > 1 ? "Sus lugares" : "Tu lugar") + '</p>';
+    t.append(m); t.hidden = false; $("hola").hidden = true;
+  }
+
+  // Confirmación
+  const conf = $("conf"), fConf = $("fConf"), cRes = $("cRes");
+  let va = null, cant = Math.min(LUGARES, inv ? LUGARES : 1);
+  const abrirConf = () => { fConf.hidden = false; cRes.hidden = true; conf.classList.add("on"); };
+  $("btnConf").addEventListener("click", abrirConf);
+  document.querySelectorAll("[data-conf]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); menu.classList.remove("on"); abrirConf(); }));
+  $("confX").addEventListener("click", () => conf.classList.remove("on"));
+  conf.addEventListener("click", e => { if (e.target === conf) conf.classList.remove("on"); });
+  function elegir(si) {
+    va = si;
+    $("cSi").setAttribute("aria-pressed", si); $("cNo").setAttribute("aria-pressed", !si);
+    $("cVan").hidden = !si; $("cNota").textContent = "";
+  }
+  $("cSi").onclick = () => elegir(true); $("cNo").onclick = () => elegir(false);
+  function pintar() { $("cN").textContent = cant; $("cMax").textContent = inv ? `Tienen ${LUGARES} ${LUGARES === 1 ? "lugar reservado" : "lugares reservados"}` : ""; }
+  $("cMenos").onclick = () => { cant = Math.max(1, cant - 1); pintar(); };
+  $("cMas").onclick = () => { cant = Math.min(LUGARES, cant + 1); pintar(); };
+  pintar();
+
+  function lluvia() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cols = ["#9bc8f7", "#4d98ff", "#ffffff", "#d3d6fa"];
+    for (let i = 0; i < 70; i++) {
+      const p = document.createElement("span"); p.className = "conf-p";
+      const z = 6 + Math.random() * 8;
+      Object.assign(p.style, {left: Math.random() * 100 + "vw", width: z + "px", height: z * (Math.random() < .5 ? 1 : .45) + "px",
+        background: cols[i % 4], borderRadius: Math.random() < .4 ? "50%" : "2px",
+        animationDuration: 2.4 + Math.random() * 2.2 + "s", animationDelay: Math.random() * .8 + "s"});
+      document.body.append(p); setTimeout(() => p.remove(), 5600);
+    }
+  }
+  const SVG_SI = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="lati"><path d="M60 100S18 74 18 44a21 21 0 0142-9 21 21 0 0142 9c0 30-42 56-42 56z" fill="#4d98ff"/><path d="M38 34a12 12 0 0112-6" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/></g></svg>';
+  const SVG_NO = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="cara"><circle cx="60" cy="58" r="44" fill="#d3d6fa"/><circle cx="44" cy="52" r="5" fill="#0a1020"/><circle cx="76" cy="52" r="5" fill="#0a1020"/><path d="M36 42l14-5M84 42l-14-5" stroke="#0a1020" stroke-width="3" stroke-linecap="round"/><path d="M44 82q16-14 32 0" stroke="#0a1020" stroke-width="4" fill="none" stroke-linecap="round"/><path class="lagr" d="M44 62q-5 8 0 11q5-3 0-11z" fill="#4d98ff"/></g></svg>';
+
+  fConf.addEventListener("submit", e => {
+    e.preventDefault();
+    const nom = $("cNom").value.trim();
+    if (!nom) { $("cNota").textContent = "Escribí tu nombre para confirmar."; return; }
+    if (va === null) { $("cNota").textContent = "Contanos si venís o no 🙂"; return; }
+    guardarEn("respuestas", {clave: clave || "sin-codigo", nombre: nom.slice(0, 100), asiste: va, cantidad: va ? cant : 0});
+    aFormulario({nombre: nom, codigo: clave || "sin-codigo", asiste: va ? "SI" : "NO", cantidad: va ? cant : 0});
+    fConf.hidden = true; cRes.hidden = false; cRes.innerHTML = "";
+    const t = Object.assign(document.createElement("p"), {className: "t"});
+    const d = document.createElement("p");
+    if (va) {
+      cRes.innerHTML = SVG_SI;
+      t.textContent = "¡Qué alegría!";
+      d.textContent = cant > 1 ? `Los espero el sábado 23 de enero. ¡Va a ser una noche inolvidable!` : "Te espero el sábado 23 de enero. ¡Va a ser una noche inolvidable!";
+      const m = mesas();
+      if (m) { m.style.margin = "16px 0 4px"; setTimeout(() => t.after(m), 0); }
+      lluvia();
+    } else {
+      cRes.innerHTML = SVG_NO;
+      t.textContent = "¡Te vamos a extrañar!";
+      d.textContent = "Gracias por avisarnos. Nara te va a tener presente esa noche.";
+    }
+    cRes.append(t, d);
+    cRes.append(Object.assign(document.createElement("p"), {className: "chico", textContent: "Tu respuesta quedó registrada."}));
+    const ok = Object.assign(document.createElement("button"), {className: "btn", textContent: "Volver a la invitación", type: "button"});
+    ok.style.marginTop = "20px"; ok.onclick = () => conf.classList.remove("on");
+    cRes.append(ok);
+    try { localStorage.setItem(GUARDA, va ? "si" : "no"); } catch (_) {}
+    if (va) mostrarMesa(); else { $("tuMesa").hidden = true; if (inv) $("hola").hidden = false; }
+    $("btnConfTxt").textContent = va ? "¡Confirmado! Cambiar respuesta" : "Cambiar mi respuesta";
+  });
+  try {
+    const c = localStorage.getItem(GUARDA);
+    if (c) $("btnConfTxt").textContent = c === "si" ? "¡Confirmado! Cambiar respuesta" : "Cambiar mi respuesta";
+    if (c === "si") mostrarMesa();
+  } catch (_) {}
+
+  // Buzón
+  $("fBuzon").addEventListener("submit", e => {
+    e.preventDefault();
+    const nom = $("bNom").value.trim(), msj = $("bMsj").value.trim();
+    if (!nom || !msj) return;
+    guardarEn("mensajes", {clave: clave || "sin-codigo", nombre: nom.slice(0, 100), mensaje: msj.slice(0, 800)});
+    aFormulario({nombre: nom, codigo: clave || "sin-codigo", mensaje: msj});
+    $("bMsj").value = "";
+    $("bNota").textContent = "¡Gracias! Tu mensaje le llegó a Nara 💙";
+  });
+
+  // Trivia
+  const tv = $("tv"); let qi = 0, pts = 0;
+  function pregunta() {
+    tv.innerHTML = "";
+    if (qi >= TRIVIA.length) {
+      const f = document.createElement("div"); f.className = "fin";
+      const frase = pts === TRIVIA.length ? "¡La conocés un montón!" : pts ? "¡Nada mal!" : "Te falta conocerla un poquito más";
+      f.innerHTML = '<p class="num">Tu resultado</p><b></b><p class="q"></p>';
+      f.querySelector("b").textContent = pts + "/" + TRIVIA.length;
+      f.querySelector(".q").textContent = frase;
+      const otra = Object.assign(document.createElement("button"), {className: "btn sig", textContent: "Jugar de nuevo"});
+      otra.onclick = () => { qi = 0; pts = 0; pregunta(); };
+      f.append(otra); tv.append(f); return;
+    }
+    const [q, ops, ok] = TRIVIA[qi];
+    const n = Object.assign(document.createElement("p"), {className: "num", textContent: "Pregunta " + (qi + 1) + " de " + TRIVIA.length});
+    const t = Object.assign(document.createElement("p"), {className: "q", textContent: q});
+    const box = document.createElement("div"); box.className = "ops";
+    ops.forEach((o, i) => {
+      const b = Object.assign(document.createElement("button"), {className: "op", textContent: o});
+      b.onclick = () => {
+        box.querySelectorAll("button").forEach((x, j) => { x.disabled = true; if (j === ok) x.classList.add("ok"); });
+        if (i === ok) pts++; else b.classList.add("no");
+        const sig = Object.assign(document.createElement("button"), {className: "btn sig", textContent: qi + 1 < TRIVIA.length ? "Siguiente" : "Ver resultado"});
+        sig.onclick = () => { qi++; pregunta(); };
+        tv.append(sig);
+      };
+      box.append(b);
+    });
+    tv.append(n, t, box);
+  }
+  pregunta();
+
+  // Alias
+  $("copiarAlias").addEventListener("click", () => {
+    navigator.clipboard.writeText($("alias").textContent)
+      .then(() => { $("aNota").textContent = "¡Alias copiado!"; })
+      .catch(() => { $("aNota").textContent = "Mantené apretado el alias para copiarlo."; });
+  });
+
+  // Hashtag
+  $("copiarHash").addEventListener("click", () => {
+    navigator.clipboard.writeText($("hash").textContent)
+      .then(() => { $("hNota").textContent = "¡Copiado! Pegalo en tu publicación."; })
+      .catch(() => { $("hNota").textContent = "Mantené apretado el hashtag para copiarlo."; });
+  });
+
+  // Aparición suave
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
